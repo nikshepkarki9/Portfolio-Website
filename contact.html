@@ -16,15 +16,22 @@
 <link rel="apple-touch-icon" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap">
-<link rel="stylesheet" href="assets/css/main.css?v=8">
+<link rel="stylesheet" href="assets/css/main.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><a class="me-pill" href="index.html"><img src="assets/img/avatar.jpg" width="160" height="160" alt=""><span>Nikshep Karki</span></a><nav aria-label="Main"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="portfolio.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Work</span></a><a href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/></svg><span>About</span></a><a href="services.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M13.500 7.500l3 3"/></svg><span>Services</span></a><a href="nepal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 19L9 7l3.500 6L15 9l6.500 10z"/></svg><span>Nepal</span></a></nav><a class="talk-pill" href="contact.html">Let’s talk</a></header>
+<header class="bar"><a class="me-pill" href="index.html"><span>Nikshep Karki</span></a><nav aria-label="Main"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="portfolio.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Work</span></a><a href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/></svg><span>About</span></a><a href="services.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M13.500 7.500l3 3"/></svg><span>Services</span></a><a href="nepal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 19L9 7l3.500 6L15 9l6.500 10z"/></svg><span>Nepal</span></a></nav><a class="talk-pill" href="contact.html">Let’s talk</a></header>
 <main id="main">
-<section class="reach"><div class="wrap"><h1>Tell me what you’re making.</h1><a class="huge" href="mailto:info.nikshepkarki@gmail.com">info.nikshepkarki<wbr>@gmail.com</a><button type="button" class="btn" id="copy">Copy email address</button><p class="where">Based in Lamjung and Kathmandu, and open to freelance and contract projects.</p></div></section>
+<section class="reach"><div class="wrap ask"><div><h1>Let’s talk</h1><p class="lead">Tell me what you’re making. Your message comes straight to my inbox.</p><a class="addr" href="mailto:info.nikshepkarki@gmail.com">info.nikshepkarki@gmail.com</a><button type="button" class="btn line" id="copy">Copy email address</button><p class="where">Based in Lamjung and Kathmandu, and open to freelance and contract projects.</p></div>
+<form id="form" action="https://formsubmit.co/info.nikshepkarki@gmail.com" method="post">
+<label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="100" required>
+<label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+<label for="f-about">What is it about?</label><select id="f-about" name="about"><option>Graphic design</option><option>Video editing</option><option>Social media</option><option>Something else</option></select>
+<label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" maxlength="4000" required></textarea>
+<input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="_subject" value="New message from nikshepkarki.com.np"><input type="hidden" name="_template" value="table">
+<button class="btn" id="send">Send message</button><p id="note" role="status"></p><p class="small">Sent through FormSubmit, an email delivery service.</p></form></div></section>
 </main>
 <footer><div class="flags" role="img" aria-label="Row of Buddhist prayer flags reading Om Mani Padme Hum"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span></div><p>© Nikshep Karki, Nepal</p></footer>
-<script src="assets/js/main.js?v=8"></script>
+<script src="assets/js/main.js?v=9"></script>
 </body>
 </html>

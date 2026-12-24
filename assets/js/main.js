@@ -41,6 +41,43 @@ if (copy) copy.addEventListener('click', async () => {
   setTimeout(() => { copy.textContent = 'Copy email address'; }, 2200);
 });
 
+// Contact: send the form to the inbox without leaving the page
+const form = $('#form');
+if (form) {
+  const TO = 'info.nikshepkarki@gmail.com', KEY = 'contact-draft';
+  const note = $('#note'), send = $('#send'), fields = ['name', 'email', 'about', 'message'];
+  const store = fn => { try { return fn(sessionStorage); } catch { return null; } };
+  const draft = () => Object.fromEntries(fields.map(f => [f, form.elements[f].value]));
+  // Keep a half-written message if the page reloads
+  const old = JSON.parse(store(s => s.getItem(KEY)) || '{}');
+  fields.forEach(f => { if (old[f]) form.elements[f].value = old[f]; });
+  form.addEventListener('input', () => store(s => s.setItem(KEY, JSON.stringify(draft()))));
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (send.disabled || form.elements._honey.value) return;
+    send.disabled = true; send.textContent = 'Sending'; note.textContent = '';
+    const d = draft();
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + TO, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...d, _subject: `Website message from ${d.name}: ${d.about}`, _template: 'table' }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const out = await res.json();
+      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message);
+      form.reset(); store(s => s.removeItem(KEY));
+      note.textContent = 'Thank you. Your message has been sent.';
+    } catch {
+      const mail = document.createElement('a');
+      mail.href = `mailto:${TO}?subject=${encodeURIComponent(d.about + ', from ' + d.name)}&body=${encodeURIComponent(d.message)}`;
+      mail.textContent = 'Send it from your email app';
+      note.replaceChildren('Your message was not sent. ', mail, ' instead.');
+    }
+    send.disabled = false; send.textContent = 'Send message';
+  });
+}
+
 // Single-file preview only: shows one page at a time from the address hash
 const views = $$('main[data-view]');
 if (views.length) {
