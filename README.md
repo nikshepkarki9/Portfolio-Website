@@ -14,6 +14,6 @@ Plain HTML, CSS and JavaScript, with no build step.
 - `assets/js/main.js`: carousel, image viewer and copy button
 - `assets/img/`: pictures
 
-`about`, `portfolio-details.html`, `service-details.html` and `starter-page.html` only forward old links to the new pages.
+Old addresses (`.html`, `portfolio-details`, `service-details`, `starter-page`) forward to the new pages through `vercel.json`.
 
 Hosted on Vercel. Every push to `master` updates the site.

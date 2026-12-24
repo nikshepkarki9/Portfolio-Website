@@ -1,29 +1,36 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
-      "source": "/about",
-      "destination": "/about.html",
-      "permanent": false
-    },
-    {
-      "source": "/contact",
-      "destination": "/contact.html",
-      "permanent": false
+      "source": "/portfolio-details",
+      "destination": "/portfolio",
+      "permanent": true
     },
     {
       "source": "/portfolio-details.html",
-      "destination": "/portfolio.html",
-      "permanent": false
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/service-details",
+      "destination": "/services",
+      "permanent": true
     },
     {
       "source": "/service-details.html",
-      "destination": "/services.html",
-      "permanent": false
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/starter-page",
+      "destination": "/",
+      "permanent": true
     },
     {
       "source": "/starter-page.html",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     }
   ],
   "headers": [
