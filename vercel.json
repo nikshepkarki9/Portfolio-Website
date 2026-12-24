@@ -1,0 +1,49 @@
+{
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio-details.html",
+      "destination": "/portfolio.html",
+      "permanent": false
+    },
+    {
+      "source": "/service-details.html",
+      "destination": "/services.html",
+      "permanent": false
+    },
+    {
+      "source": "/starter-page.html",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ]
+}
