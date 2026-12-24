@@ -2,41 +2,23 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Home: posters turn in 3D as the row scrolls
-const flow = $('#flow');
-if (flow) {
-  const cards = $$('.card', flow);
-  const turn = () => {
-    const mid = flow.scrollLeft + flow.clientWidth / 2;
-    cards.forEach(c => {
-      const d = Math.max(-1.6, Math.min(1.6, (c.offsetLeft + c.offsetWidth / 2 - mid) / (flow.clientWidth * .36)));
-      const far = Math.abs(d);
-      c.style.transform = calm ? '' : `perspective(1300px) translateX(${-d * 15}%) rotateY(${-d * 30}deg) scale(${1.06 - far * .13})`;
-      c.style.opacity = 1 - far * .28;
-      c.style.zIndex = 10 - Math.round(far * 5);
-      c.classList.toggle('now', far < .35);
-    });
-  };
-  const nearest = () => {
-    const mid = flow.scrollLeft + flow.clientWidth / 2;
-    return cards.reduce((b, c, i) => Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) < Math.abs(cards[b].offsetLeft + cards[b].offsetWidth / 2 - mid) ? i : b, 0);
-  };
-  const go = (i, how = 'smooth') => {
-    const c = cards[(i + cards.length) % cards.length];
-    flow.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - flow.clientWidth / 2, behavior: calm ? 'instant' : how });
-  };
-  let tick = 0;
-  flow.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(turn); }, { passive: true });
-  $('#back').addEventListener('click', () => go(nearest() - 1));
-  $('#fwd').addEventListener('click', () => go(nearest() + 1));
-  flow.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(nearest() - 1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(nearest() + 1); }
-  });
-  let placed = false;
-  const size = new ResizeObserver(() => { if (flow.clientWidth && !placed) { placed = true; go(2, 'instant'); } turn(); });
-  size.observe(flow);
+// Menu: a highlight slides to the link under the pointer, and rests on the current page
+const nav = $('.bar nav');
+const mark = document.createElement('i');
+mark.className = 'mark';
+nav.prepend(mark);
+nav.classList.add('live');
+function moveMark(link) {
+  mark.style.opacity = link ? 1 : 0;
+  if (link) { mark.style.width = link.offsetWidth + 'px'; mark.style.transform = `translateX(${link.offsetLeft}px)`; }
+  $$('a', nav).forEach(a => a.classList.toggle('lit', a === link));
 }
+const rest = () => moveMark($('[aria-current]', nav));
+$$('a', nav).forEach(a => { a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') moveMark(a); }); a.addEventListener('focus', () => moveMark(a)); });
+nav.addEventListener('pointerleave', rest);
+nav.addEventListener('focusout', rest);
+new ResizeObserver(rest).observe(nav);
+requestAnimationFrame(() => mark.classList.add('ready'));
 
 // Work: full-screen image viewer
 const view = $('#view');
@@ -68,6 +50,7 @@ if (views.length) {
     const page = views.find(v => v.dataset.view === id) || (spot && spot.closest('main')) || views[0];
     views.forEach(v => { v.hidden = v !== page; });
     $$('.bar nav a').forEach(a => { if (a.hash === '#' + page.dataset.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    rest();
     if (spot && page.contains(spot)) spot.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' });
   };
   addEventListener('hashchange', () => { if (document.startViewTransition && !calm) document.startViewTransition(route); else route(); });
