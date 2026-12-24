@@ -50,6 +50,13 @@ img { display: block; max-width: 100%; height: auto; }
 @keyframes rise { from { transform: translateY(75%); } }
 .hero::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(#0d1c3100, #0d1c31c7); }
 .hello { position: absolute; z-index: 1; left: clamp(20px, 2.6vw, 44px); bottom: clamp(20px, 2.4vw, 38px); max-width: 27ch; font-size: clamp(18px, 1.55vw, 24px); line-height: 1.4; }
+.hello p { margin: 0; }
+.social { display: flex; gap: 10px; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; transition: background .25s, color .25s, transform .25s; }
+.social a:hover { transform: translateY(-3px); }
+.social svg { width: 20px; height: 20px; fill: currentColor; }
+.hello .social { margin-top: 18px; } .hello .social a { background: #ffffff29; box-shadow: inset 0 0 0 1.5px #ffffff80; } .hello .social a:hover { background: #fff; color: var(--ink); }
+footer .social { justify-content: center; padding-top: 24px; background: var(--bg); }
 .notch { position: absolute; z-index: 1; right: 0; bottom: 0; display: flex; gap: 10px; padding: 14px 4px 4px 14px; border-radius: var(--r) 0 0; background: var(--bg); }
 .notch::before, .notch::after { content: ""; position: absolute; width: var(--r); height: var(--r); background: radial-gradient(circle at 0 0, #0000 calc(var(--r) - .5px), var(--bg) var(--r)); }
 .notch::before { right: 0; bottom: 100%; } .notch::after { right: 100%; bottom: 0; }
