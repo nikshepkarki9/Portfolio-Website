@@ -64,25 +64,9 @@ footer .social { justify-content: center; padding-top: 24px; background: var(--b
 /* Woven strip */
 .cloth { display: block; height: 40px; background: url(../img/dhaka.svg) 50% 0/80px 80px; }
 
-/* Hello in the languages of Nepal */
-.voices::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 25%; background: url(../img/dhaka.svg) 0 0/clamp(120px, 12vw, 190px); }
-.voices > * { margin-right: 25%; }
-.voices { position: relative; margin: clamp(20px, 3vw, 44px) 12px 0; border-radius: var(--r); overflow: hidden; background: #0f4a48; color: #fff; }
-.hi { padding: clamp(40px, 5.5vw, 92px) clamp(20px, 4.6vw, 80px) 0; }
-.word { max-width: none; min-height: 1.5em; font: 600 clamp(66px, 12.4vw, 220px)/1.45 "Anek Devanagari", "Noto Sans Devanagari", "Noto Naskh Arabic", sans-serif; letter-spacing: -.02em; white-space: nowrap; }
-.word.in { animation: hello .6s cubic-bezier(.16, .84, .3, 1); }
-@keyframes hello { from { opacity: 0; transform: translateY(18%); } }
-.sound { font-size: clamp(18px, 1.7vw, 26px); color: #ffd58a; }
-.tongues { display: flex; flex-wrap: wrap; gap: 8px; padding: clamp(24px, 2.6vw, 40px) clamp(20px, 4.6vw, 80px); }
-.tongues button { min-height: 44px; padding: 0 19px; border: 1.5px solid #ffffff59; border-radius: 99px; background: none; color: #fff; font: 500 16px Sora, system-ui, sans-serif; cursor: pointer; transition: background .2s, color .2s; }
-.tongues button:hover { border-color: #fff; }
-.tongues [aria-pressed=true] { border-color: #ffd58a; background: #ffd58a; color: #0c3331; }
-.voices :focus-visible { outline-color: #fff; }
-.mean { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px clamp(28px, 5vw, 90px); align-items: end; margin-left: clamp(20px, 4.6vw, 80px); margin-right: calc(25% + clamp(20px, 3.4vw, 60px)); padding-block: clamp(28px, 3.4vw, 56px) clamp(36px, 4.6vw, 76px); border-top: 1px solid #ffffff33; }
-.mean p { font-size: clamp(17px, 1.35vw, 21px); color: #d3e6e3; }
 
 /* Work wall: every picture keeps its own shape */
-.wall { padding-top: clamp(72px, 9vw, 150px); }
+.wall { padding-top: clamp(56px, 5.5vw, 96px); }
 .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: clamp(22px, 2.6vw, 40px); }
 .pins { display: flex; gap: var(--gap); }
 .pins + .pins { margin-top: clamp(24px, 2.4vw, 38px); }
@@ -209,10 +193,9 @@ footer p { max-width: none; padding: 20px; background: var(--bg); text-align: ce
   .hello { right: 20px; bottom: 92px; max-width: none; }
   .notch { right: 16px; left: 20px; bottom: 20px; padding: 0; background: none; } .notch::before, .notch::after { display: none; }
   .notch .btn { padding-inline: 21px; background: #fff; color: var(--ink); } .notch .line { background: #ffffff1f; color: #fff; box-shadow: inset 0 0 0 1.5px #ffffffa6; }
-  .crafts, .meet, .mean, .me, .does li, .ask { grid-template-columns: minmax(0, 1fr); }
+  .crafts, .meet, .me, .does li, .ask { grid-template-columns: minmax(0, 1fr); }
   .end { flex-direction: column; align-items: flex-start; padding-block: 48px; }
   .face { grid-row: auto; aspect-ratio: 1; } .pins { flex-wrap: wrap; gap: 20px 12px; } .pins + .pins { margin-top: 20px; } .pins a { flex-basis: calc(var(--r) * 150px); } .wall .pins:nth-child(2) a:first-child { flex-basis: 100%; }
-  .voices { padding-top: 40px; } .voices::after { inset: 0 0 auto; width: auto; height: 40px; background-size: 80px; } .voices > * { margin-right: 0; } .voices .mean { margin-right: 20px; } .word { font-size: 17vw; }
   .shots { flex-wrap: wrap; } .shots button { flex-basis: calc(var(--r) * 145px); }
 
 }

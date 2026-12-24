@@ -20,27 +20,6 @@ nav.addEventListener('focusout', rest);
 new ResizeObserver(rest).observe(nav);
 requestAnimationFrame(() => mark.classList.add('ready'));
 
-// Home: say hello in another language. It plays through once, and stops when someone chooses.
-const tongues = $$('#tongues button');
-if (tongues.length) {
-  const word = $('#word'), sound = $('#sound');
-  const hello = b => {
-    tongues.forEach(t => t.setAttribute('aria-pressed', t === b));
-    word.textContent = b.dataset.word;
-    word.lang = b.textContent === 'Urdu' ? 'ur' : 'ne';
-    sound.textContent = `${b.dataset.say}, in ${b.textContent}`;
-    word.classList.remove('in'); void word.offsetWidth; word.classList.add('in');
-  };
-  let turn = 0, timer = 0;
-  const stop = () => { clearInterval(timer); seen.disconnect(); };
-  const seen = new IntersectionObserver(([e]) => {
-    clearInterval(timer);
-    if (e.isIntersecting && !calm) timer = setInterval(() => { turn = (turn + 1) % tongues.length; hello(tongues[turn]); if (!turn) stop(); }, 2200);
-  }, { threshold: .5 });
-  seen.observe(word);
-  tongues.forEach(b => b.addEventListener('click', () => { stop(); hello(b); }));
-}
-
 // Work: full-screen image viewer
 const view = $('#view');
 if (view) {
