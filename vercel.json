@@ -31,6 +31,16 @@
       "source": "/starter-page.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/nepal",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/nepal.html",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [
