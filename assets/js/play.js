@@ -249,27 +249,3 @@ acts.forEach((a, i) => $('h3 button', a).addEventListener('click', () => { if (!
     raf = requestAnimationFrame(step);
   }, .55);
 }
-
-// Closing line: pick the words, and they go into the contact form
-{
-  const WHAT = [['a poster', 'Graphic design'], ['a reel', 'Video editing'], ['a social media plan', 'Social media'], ['a music video', 'Video editing'], ['a thumbnail', 'Graphic design'], ['a documentary', 'Video editing']];
-  const WHOM = [['a festival'], ['a film'], ['a campaign'], ['a concert'], ['my brand']];
-  const pick = (id, list) => {
-    const b = $(id), s = $('span', b); let i = 0;
-    b.addEventListener('click', () => {
-      i = (i + 1) % list.length; s.textContent = list[i][0]; b.setAttribute('aria-label', list[i][0] + ', change');
-      if (!calm) { s.animate([{ transform: 'translateY(70%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,1.3,.4,1)' }); $('svg', b).animate([{ rotate: '0deg' }, { rotate: '360deg' }], { duration: 500, easing: 'ease-out' }); }
-    });
-    return () => list[i];
-  };
-  const what = pick('#what', WHAT), whom = pick('#whom', WHOM);
-  $('#idea').addEventListener('click', () => {
-    const KEY = 'contact-draft', box = $('#form'), line = `I need ${what()[0]} for ${whom()[0]}.`;
-    let d = {};
-    try { d = JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch {}
-    const rest = (d.message || '').replace(/^I need [^\n]*\n?/, '');
-    d.about = what()[1]; d.message = line + '\n' + rest;
-    try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch {}
-    if (box) { box.elements.about.value = d.about; box.elements.message.value = d.message; }
-  });
-}
