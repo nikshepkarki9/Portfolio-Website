@@ -78,6 +78,31 @@ if (form) {
   });
 }
 
+// Footer: drag the sun from midnight to midnight. It starts at the time in Nepal now.
+const sky = $('#sky');
+if (sky) {
+  const hour = $('#hour'), clock = $('#clock'), scene = sky.parentNode;
+  const KEYS = [[0, '#0a1433', '#1d2c63'], [4.8, '#13204d', '#4a4a86'], [6.2, '#6d86c4', '#ffc7a0'], [8.5, '#a9d0f5', '#e4f1fd'], [15.5, '#a9d0f5', '#e4f1fd'], [17.6, '#7f8fd0', '#ffb48a'], [19, '#1b2658', '#6a4f86'], [20.5, '#0a1433', '#1d2c63'], [24, '#0a1433', '#1d2c63']];
+  const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  const blend = (a, b, t) => { const x = rgb(a), y = rgb(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t))})`; };
+  const set = h => {
+    let i = 0; while (i < KEYS.length - 2 && h > KEYS[i + 1][0]) i++;
+    const a = KEYS[i], b = KEYS[i + 1], t = (h - a[0]) / (b[0] - a[0]), s = scene.style;
+    s.setProperty('--top', blend(a[1], b[1], t)); s.setProperty('--low', blend(a[2], b[2], t));
+    s.setProperty('--x', h / 24); s.setProperty('--y', Math.sin(h / 24 * Math.PI));
+    scene.classList.toggle('night', h < 5.6 || h > 18.2);
+    hour.value = h;
+    const m = Math.round(h * 60) % 1440;
+    clock.textContent = `${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')} in Nepal`;
+    hour.setAttribute('aria-valuetext', clock.textContent);
+  };
+  const at = e => { const b = sky.getBoundingClientRect(); set(Math.min(24, Math.max(0, (e.clientX - b.left - 40) / (b.width - 80) * 24))); };
+  sky.addEventListener('pointerdown', e => { sky.setPointerCapture(e.pointerId); if (e.pointerType === 'mouse') e.preventDefault(); at(e); });
+  sky.addEventListener('pointermove', e => { if (e.buttons) at(e); });
+  hour.addEventListener('input', () => set(+hour.value));
+  set((Date.now() / 60000 + 345) % 1440 / 60);
+}
+
 // Single-file preview only: shows one page at a time from the address hash
 const views = $$('main[data-view]');
 if (views.length) {
